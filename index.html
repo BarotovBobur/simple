@@ -1,465 +1,417 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Xizmatlar — Python botlar va HTML/CSS saytlar</title>
-  <meta name="description" content="Python botlar, sun'iy intellekt bot, HTML/CSS saytlar — narxlar, chegirmalar va bepul maslahatlar. Bog'lanish: telefon yoki Telegram orqali." />
+  <meta name="description" content="Python botlar, AI botlar, HTML/CSS saytlar — narxlar, chegirmalar va bepul maslahatlar. Bog'lanish: telefon yoki Telegram orqali." />
   <style>
     :root{
-      --bg: #0b1020;
-      --card: rgba(255,255,255,.06);
-      --muted: #a7b1c2;
-      --text: #eaf0ff;
-      --accent1: #7c3aed; /* purple */
-      --accent2: #06b6d4; /* cyan */
-      --accent3: #22c55e; /* green */
-      --danger: #ef4444;
-      --shadow: 0 8px 30px rgba(0,0,0,.35);
-      --radius: 18px;
+      --bg:#0b1020;
+      --card:rgba(255,255,255,.06);
+      --muted:#a7b1c2;
+      --text:#eaf0ff;
+      --accent1:#7c3aed;
+      --accent2:#06b6d4;
+      --accent3:#22c55e;
+      --shadow:0 8px 30px rgba(0,0,0,.35);
+      --radius:16px;
     }
     *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
-      color:var(--text); background: radial-gradient(1200px 800px at 20% 0%, rgba(124,58,237,.25), transparent 60%), radial-gradient(1000px 600px at 100% 100%, rgba(6,182,212,.18), transparent 60%), var(--bg);
-      letter-spacing:.2px;
+    html,body{height:100%; margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto, 'Helvetica Neue', Arial; background:
+      radial-gradient(1000px 700px at 12% 0%, rgba(124,58,237,.18), transparent 35%),
+      radial-gradient(900px 500px at 100% 100%, rgba(6,182,212,.12), transparent 30%),
+      var(--bg);
+      color:var(--text);
     }
+    .container{width:min(1100px,94%); margin:24px auto 80px}
+    header{background:rgba(10,14,30,.6); padding:18px; border-radius:14px; backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.04);}
+    .nav{display:flex;align-items:center;gap:12px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+    .blob{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 10px 24px rgba(124,58,237,.25)}
+    .pill{margin-left:6px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:13px}
+    h1{font-size:clamp(22px,4vw,34px); margin:6px 0 0}
+    p.lead{color:var(--muted); margin:10px 0 0}
 
-    header{
-      position:sticky; top:0; z-index:50;
-      backdrop-filter: blur(8px); background: rgba(10,14,30,.55); border-bottom:1px solid rgba(255,255,255,.08);
-    }
-    .container{width:min(1100px, 92%); margin-inline:auto}
-    .nav{display:flex; gap:16px; align-items:center; padding:14px 0}
-    .logo{
-      display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px;
-    }
-    .logo .blob{width:30px; height:30px; border-radius:12px; background: linear-gradient(135deg, var(--accent1), var(--accent2)); box-shadow: 0 10px 20px rgba(124,58,237,.35)}
+    .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:18px}
+    .card{background:var(--card); border-radius:var(--radius); padding:18px; border:1px solid rgba(255,255,255,.06); box-shadow:var(--shadow); position:relative; overflow:hidden}
+    .card .title{font-size:16px;font-weight:700;margin:0}
+    .card p{color:var(--muted); margin:8px 0 12px}
 
-    .pill{border:1px solid rgba(255,255,255,.15); padding:8px 12px; border-radius:999px; color:var(--muted); font-size:13px}
+    .btn{appearance:none;border:0;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700;background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:white; box-shadow:0 8px 20px rgba(0,0,0,.25)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.08);color:var(--text)}
+    .btn.secondary{background:linear-gradient(135deg,var(--accent3),#16a34a)}
 
-    .hero{padding:42px 0 22px}
-    .hero h1{font-size:clamp(28px, 5vw, 44px); line-height:1.1; margin:0}
-    .hero p{color:var(--muted); margin:12px 0 0}
+    section h2{margin-top:26px;color:var(--text)}
+    .toolbar{display:flex;gap:10px;align-items:center;margin-top:12px}
+    .input{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:var(--text)}
+    .tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .tab{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.06);color:var(--muted);cursor:pointer}
+    .tab.active{background:rgba(124,58,237,.12);color:var(--text);border-color:rgba(124,58,237,.4)}
 
-    .badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
-    .badge{font-size:12px; padding:6px 10px; border-radius:999px; background:rgba(34,197,94,.15); color:#b6f2c7; border:1px solid rgba(34,197,94,.35)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
 
-    .cards{display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:18px; margin:26px 0 6px}
-    .card{
-      background: var(--card); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius);
-      box-shadow: var(--shadow); padding:22px; position:relative; overflow:hidden; transition: transform .2s ease, border-color .2s ease;
-    }
-    .card:hover{ transform: translateY(-2px); border-color: rgba(124,58,237,.45) }
-    .card .title{font-size:18px; font-weight:700; margin:0 0 6px}
-    .card .muted{color:var(--muted); font-size:14px; margin:0}
-
-    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
-    .btn{
-      appearance:none; border:none; cursor:pointer; border-radius:14px; padding:12px 16px; font-weight:700; color:white;
-      background: linear-gradient(135deg, var(--accent1), var(--accent2)); box-shadow: 0 10px 22px rgba(124,58,237,.3);
-      transition: transform .15s ease, box-shadow .2s ease; font-size:15px
-    }
-    .btn:hover{ transform:translateY(-1px); box-shadow:0 16px 28px rgba(124,58,237,.35)}
-    .btn.ghost{background:transparent; border:1px solid rgba(255,255,255,.18); color:var(--text); box-shadow:none}
-    .btn.secondary{background: linear-gradient(135deg, var(--accent3), #16a34a)}
-
-    .grid{display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:14px; margin-top:18px}
-
-    .service{
-      background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; min-height:120px; position:relative; overflow:hidden
-    }
-    .service h4{margin:0; font-size:16px}
-    .price{color:#dbeafe; font-weight:700}
-    .chip{font-size:11px; padding:4px 8px; border-radius:999px; border:1px solid rgba(255,255,255,.18); color:var(--muted); width:max-content}
-
-    .toolbar{display:flex; gap:10px; align-items:center; margin-top:14px; flex-wrap:wrap}
-    .search{flex:1; min-width:200px}
-    .input{
-      width:100%; padding:12px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); color:var(--text);
-      outline:none
-    }
-    .input:focus{ border-color:rgba(6,182,212,.6); box-shadow: 0 0 0 4px rgba(6,182,212,.15)}
-
-    .tabs{display:flex; gap:8px; margin:14px 0 6px; flex-wrap:wrap}
-    .tab{padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.15); cursor:pointer; color:var(--muted); user-select:none}
-    .tab.active{border-color: rgba(124,58,237,.6); color:white; background: rgba(124,58,237,.18)}
-
-    .sticky-bar{position:sticky; bottom:0; z-index:40; backdrop-filter: blur(8px); background: rgba(10,14,30,.5); border-top:1px solid rgba(255,255,255,.08); padding:12px 0; display:none}
-    .sticky-bar.visible{display:block}
-    .sticky-content{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .service{background:rgba(255,255,255,.03);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:10px;min-height:120px}
+    .service h4{margin:0;font-size:15px}
+    .price{font-weight:800;color:#dbeafe}
+    .chip{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.06);color:var(--muted);width:max-content}
 
     /* Modal */
-    .modal-backdrop{ position:fixed; inset:0; background: rgba(5,10,25,.5); display:none; align-items:center; justify-content:center; z-index:100 }
-    .modal{ width:min(620px, 92%); background: var(--card); border:1px solid rgba(255,255,255,.12); border-radius:20px; box-shadow: var(--shadow); padding:20px }
-    .modal h3{margin:0 0 8px}
-    .modal p{margin:0 0 14px; color:var(--muted)}
-    .row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-    .row > div{min-width:0}
-    .help{font-size:12px; color:var(--muted)}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(3,6,12,.6);display:none;align-items:center;justify-content:center;z-index:999}
+    .modal{width:min(760px,94%);max-width:760px;background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));border-radius:14px;padding:20px;border:1px solid rgba(255,255,255,.06);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+    .modal h3{margin:0 0 6px}
+    .modal .muted{color:var(--muted);margin-bottom:12px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .phone{display:flex;align-items:center;border-radius:10px;padding:8px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+    .prefix{padding:6px 10px;border-right:1px dashed rgba(255,255,255,.08);color:var(--muted)}
+    .phone input{background:transparent;border:0;color:var(--text);padding:8px;outline:none;width:100%}
 
-    .phone{
-      display:flex; align-items:center; gap:8px; border:1px solid rgba(255,255,255,.12); padding:10px; border-radius:12px; background: rgba(255,255,255,.04)
-    }
-    .prefix{padding:6px 8px; border-right:1px dashed rgba(255,255,255,.12); color:#cbd5e1}
-    .phone input{border:none; outline:none; background:transparent; color:var(--text); width:100%; font-size:15px}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);margin:12px 0}
+    .notice{color:var(--muted);font-size:13px}
 
-    .divider{height:1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); margin:14px 0}
+    footer{margin-top:28px;color:var(--muted);font-size:13px}
 
-    .toast{position:fixed; top:16px; right:16px; background: rgba(34,197,94,.15); border:1px solid rgba(34,197,94,.4); color:#d1fae5; padding:12px 14px; border-radius:14px; display:none; z-index:120}
-    .toast.error{ background: rgba(239,68,68,.14); border-color: rgba(239,68,68,.5); color:#fecaca }
-
-    footer{color:var(--muted); font-size:13px; padding:30px 0 60px}
-    .notice{font-size:12px; color:#c7d2fe}
-
-    /* Hide sections by default */
-    section[data-view]{display:none}
-    section[data-view].active{display:block}
-
-    /* Tiny badge ribbon */
-    .ribbon{ position:absolute; top:10px; right:-40px; transform: rotate(35deg); background: linear-gradient(135deg, var(--accent3), #16a34a); color:white; font-size:12px; padding:6px 60px; box-shadow: var(--shadow) }
-
-    @media (max-width:640px){
+    @media (max-width:720px){
       .row{grid-template-columns:1fr}
-      .sticky-content{flex-direction:column; align-items:stretch}
-      .hero{padding-top:28px}
+      .cards{grid-template-columns:1fr}
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
+  <div class="container">
+    <header>
       <div class="nav">
-        <div class="logo"><span class="blob"></span> Xizmatlar
-          <span class="pill" title="Tez aloqa">2 soat ichida bog'lanamiz</span>
+        <div class="logo">
+          <div class="blob" aria-hidden="true"></div>
+          <div>
+            <div style="font-size:18px">Xizmatlar</div>
+            <div class="pill">2 soat ichida bog'lanamiz</div>
+          </div>
         </div>
-        <div style="margin-left:auto" class="badges">
-          <span class="badge">10% chegirma — Telegram orqali</span>
-          <span class="badge">Bepul maslahat</span>
+        <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+          <div class="badge" style="padding:6px 10px;border-radius:999px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.18)">10% chegirma — Telegram orqali</div>
+          <div class="badge" style="padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04)">Bepul maslahat</div>
         </div>
       </div>
-    </div>
-  </header>
+      <h1>Python botlar va HTML/CSS saytlar — <span style="background:linear-gradient(135deg,var(--accent2),var(--accent1));-webkit-background-clip:text;color:transparent">zamonaviy dizayn</span></h1>
+      <p class="lead">Quyidan yo'nalishni tanlang — tanlasangiz darhol buyurtma paneli ochiladi.</p>
+    </header>
 
-  <main class="container">
-    <section class="hero" id="home" data-view="home">
-      <h1>Python botlar va HTML/CSS saytlar — <span style="background:linear-gradient(135deg,var(--accent2),var(--accent1)); -webkit-background-clip:text; background-clip:text; color:transparent">zamonaviy dizayn</span> bilan</h1>
-      <p>Quyidan yo'nalishni tanlang. Narxlar, chegirmalar va bepul xizmatlar bilan tanishib, buyurtma qoldiring.</p>
-      <div class="cards">
-        <article class="card">
-          <div class="ribbon">Mashhur</div>
-          <h3 class="title">Python xizmatlari</h3>
-          <p class="muted">Telegram botlar, AI (sun'iy intellekt) botlar, parserlar va avtomatlashtirish.</p>
-          <div class="cta-row">
-            <button class="btn" data-goto="python">Python bo'limiga o'tish</button>
-            <button class="btn ghost" data-goto="python">Narxlarni ko'rish</button>
-          </div>
-        </article>
-        <article class="card">
-          <h3 class="title">HTML/CSS saytlar</h3>
-          <p class="muted">Oddiy landing sahifa, portfolio, kompaniya sayti va boshqalar — chiroyli dizayn bilan.</p>
-          <div class="cta-row">
-            <button class="btn secondary" data-goto="html">HTML bo'limiga o'tish</button>
-            <button class="btn ghost" data-goto="html">Variantlarni ko'rish</button>
-          </div>
-        </article>
-      </div>
-    </section>
+    <!-- CARDS -->
+    <div class="cards" style="margin-top:18px">
+      <article class="card">
+        <div class="title">Python xizmatlari</div>
+        <p class="muted">Telegram botlar, AI botlar, parserlar, integratsiyalar va avtomatlashtirish.</p>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <button class="btn" data-goto="python">Python bo'limiga o'tish</button>
+          <button class="btn ghost" data-goto="python">Narxlarni ko'rish</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="title">HTML/CSS saytlar</div>
+        <p class="muted">Landing, portfolio, korporativ, e-commerce va boshqalar — chiroyli dizayn bilan.</p>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <button class="btn secondary" data-goto="html">HTML bo'limiga o'tish</button>
+          <button class="btn ghost" data-goto="html">Variantlarni ko'rish</button>
+        </div>
+      </article>
+    </div>
 
     <!-- PYTHON SECTION -->
-    <section id="python" data-view="python">
+    <section id="python" data-view="python" class="section" style="display:block;margin-top:22px">
       <h2>Python xizmatlari</h2>
-      <p class="muted">Quyidagi ro'yxatdan xizmatni tanlang yoki <b>Boshqa</b> bo'limiga yozing.</p>
+      <p class="muted">Quyidagi ro'yxatdan xizmatni tanlang — tanlaganingiz zahoti buyurtma paneli ochiladi.</p>
+
       <div class="toolbar">
-        <div class="search" style="flex:1">
-          <input class="input" id="pySearch" placeholder="Qidirish: bot turi, 'AI', 'to'lov', 'parser'..." />
-        </div>
-        <div class="tabs" id="pyTabs"></div>
+        <input id="pySearch" class="input" placeholder="Qidirish: AI, parser, payment..." />
+        <div id="pyTabs" class="tabs" aria-hidden="true"></div>
       </div>
-      <div class="grid" id="pyList"></div>
+
+      <div id="pyList" class="grid" style="margin-top:14px"></div>
     </section>
 
     <!-- HTML SECTION -->
-    <section id="html" data-view="html">
+    <section id="html" data-view="html" class="section" style="display:block;margin-top:28px">
       <h2>HTML/CSS saytlar</h2>
-      <p class="muted">Oddiydan murakkabgacha. Narxlar funksiyalarga va dizayn talabingizga qarab belgilanadi.</p>
+      <p class="muted">Tanlang — darhol buyurtma paneli ochiladi. Narxlar funksiyaga qarab.</p>
 
-      <div class="cards">
-        <article class="card">
-          <h3 class="title">1) Oddiy HTML</h3>
-          <p class="muted">Statik sahifa. Tez va yengil.</p>
-          <div class="chip">50 000 — 300 000 so'm*</div>
-          <div class="cta-row"><button class="btn" data-order-category="HTML" data-order-item="Oddiy HTML">Buyurtma berish</button></div>
-        </article>
-        <article class="card">
-          <div class="ribbon">Tavsiya</div>
-          <h3 class="title">2) HTML + CSS dizayn</h3>
-          <p class="muted">Ko'rkam, zamonaviy UI/UX. Animatsiya, responsivlik.</p>
-          <div class="chip">150 000 — 1 200 000 so'm*</div>
-          <div class="cta-row"><button class="btn secondary" data-order-category="HTML" data-order-item="HTML + CSS dizayn">Buyurtma berish</button></div>
-        </article>
-      </div>
-
-      <h3 style="margin-top:10px">Sayt turlari (20+)</h3>
       <div class="toolbar">
-        <div class="search" style="flex:1">
-          <input class="input" id="htmlSearch" placeholder="Qidirish: masalan, 'portfolio', 'landing'..." />
-        </div>
+        <input id="htmlSearch" class="input" placeholder="Qidirish: portfolio, landing..." />
       </div>
-      <div class="grid" id="htmlList"></div>
-      <p class="help">* Narxlar qo'shimcha funksiyalar (forma, karta, FAQ, ko'p sahifa) bo'yicha o'zgaradi. Telegram orqali bog'lanilsa 10% chegirma mavjud.</p>
+
+      <div id="htmlList" class="grid" style="margin-top:14px"></div>
+      <p class="notice" style="margin-top:8px">* Narxlar taxminiy: qo'shimcha talablar narxni o'zgartiradi. Telegram orqali bog'lanilsa chegirma mumkin.</p>
     </section>
-
-    <!-- Sticky order bar -->
-    <div class="sticky-bar" id="sticky">
-      <div class="container sticky-content">
-        <div id="stickyTitle">Xizmat tanlandi</div>
-        <div class="cta-row" style="margin:0">
-          <button class="btn" id="openOrder">Buyurtma berish</button>
-          <button class="btn ghost" id="clearSel">Tozalash</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal: Order -->
-    <div class="modal-backdrop" id="orderModal">
-      <div class="modal" role="dialog" aria-modal="true">
-        <h3>Buyurtma ma'lumotlari</h3>
-        <p>Tanlangan xizmat: <b id="orderWhat"></b></p>
-
-        <div class="tabs" id="contactTabs">
-          <div class="tab active" data-contact="phone">Telefon orqali</div>
-          <div class="tab" data-contact="tg">Telegram orqali</div>
-        </div>
-
-        <div id="contactPhone">
-          <label class="help">Telefon raqamingiz</label>
-          <div class="phone" title="Faqat O'zbekiston raqamlari">
-            <span class="prefix">+998</span>
-            <input id="phoneInput" inputmode="numeric" autocomplete="tel" maxlength="9" pattern="[0-9]{9}" placeholder="XX XXX XX XX" />
-          </div>
-          <p class="help">Raqam ko'rinishi: 9 xonali (masalan, 90 123 45 67).</p>
-        </div>
-
-        <div id="contactTG" style="display:none">
-          <div class="row">
-            <div>
-              <label class="help">Telegram username (ixtiyoriy, tavsiya):</label>
-              <input class="input" id="tgUsername" placeholder="@username" />
-            </div>
-            <div>
-              <label class="help">Yoki Telegramga ulangan telefon:</label>
-              <div class="phone">
-                <span class="prefix">+998</span>
-                <input id="tgPhone" inputmode="numeric" maxlength="9" pattern="[0-9]{9}" placeholder="XX XXX XX XX" />
-              </div>
-            </div>
-          </div>
-          <p class="help">Username bo'lmasa telefon kiriting. Ikkalasidan biri kifoya.</p>
-        </div>
-
-        <div class="divider"></div>
-        <label class="help">Qo'shimcha izoh (ixtiyoriy)</label>
-        <textarea id="orderNote" class="input" rows="3" placeholder="Masalan: 'Server alohida bo'ladi', 'Dizayn namunasi bor' va h.k."></textarea>
-
-        <div class="cta-row" style="margin-top:14px">
-          <button class="btn" id="sendOrder">Yuborish</button>
-          <button class="btn ghost" id="closeOrder">Bekor qilish</button>
-        </div>
-
-        <p class="notice" style="margin-top:8px">Yuborganingizdan so'ng <b>2 soat ichida</b> bog'lanamiz. Rahmat!</p>
-      </div>
-    </div>
 
     <footer>
       <div class="divider"></div>
-      <p class="notice">Xavfsizlik eslatmasi: bot token va chat ID <b>HTML faylda saqlanmaydi</b>. Iltimos, <code>creds.txt</code> faylini shu katalogda alohida saqlang (quyidagi ko'rsatmada).</p>
+      <p class="notice">Xavfsizlik: bot token va chat ID <strong>HTML faylda saqlanmaydi</strong>. Iltimos `creds.txt` faylini alohida joyda saqlang.</p>
     </footer>
-  </main>
+  </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- ORDER MODAL (hidden by default) -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3>Buyurtma ma'lumotlari</h3>
+      <p class="muted">Tanlangan xizmat va narx quyida ko'rsatiladi — aloqa ma'lumotini kiriting.</p>
+
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
+        <div style="flex:1">
+          <div style="color:var(--muted);font-size:13px">Xizmat</div>
+          <div id="orderWhat" style="font-weight:800;font-size:16px;color:var(--text)">—</div>
+        </div>
+        <div style="width:160px;text-align:right">
+          <div style="color:var(--muted);font-size:13px">Narx</div>
+          <div id="orderPrice" style="font-weight:900;font-size:16px;color:#dbeafe">—</div>
+        </div>
+      </div>
+
+      <div class="tabs" id="contactTabs" style="margin-bottom:8px">
+        <div class="tab active" data-contact="phone">Telefon orqali</div>
+        <div class="tab" data-contact="tg">Telegram orqali</div>
+      </div>
+
+      <div id="contactPhone">
+        <label class="muted">Telefon raqamingiz</label>
+        <div class="phone" style="margin-top:6px">
+          <div class="prefix">+998</div>
+          <input id="phoneInput" inputmode="numeric" maxlength="9" placeholder="90 123 45 67" />
+        </div>
+        <div class="muted" style="margin-top:8px">Raqamni to'liq kiriting (9 xonali)</div>
+      </div>
+
+      <div id="contactTG" style="display:none">
+        <label class="muted">Telegram username (ixtiyoriy)</label>
+        <input id="tgUsername" class="input" placeholder="@username" />
+        <label class="muted" style="margin-top:8px">Yoki Telegramga ulangan telefon</label>
+        <div class="phone" style="margin-top:6px">
+          <div class="prefix">+998</div>
+          <input id="tgPhone" inputmode="numeric" maxlength="9" placeholder="90 123 45 67" />
+        </div>
+        <div class="muted" style="margin-top:8px">Ikkalasidan biri kifoya</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <label class="muted">Qo'shimcha izoh (ixtiyoriy)</label>
+      <textarea id="orderNote" class="input" rows="3" placeholder="Masalan: 'Server alohida', 'Dizayn namunasi — mavjud'"></textarea>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
+        <button class="btn" id="sendOrder">Yuborish</button>
+        <button class="btn ghost" id="closeOrder">Bekor qilish</button>
+      </div>
+
+      <p class="notice" style="margin-top:12px">Yuborganingizdan so'ng <strong>2 soat ichida</strong> bog'lanamiz. Rahmat!</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" style="display:none"></div>
 
   <script>
-    // ===== Util =====
+    // ===== Utility =====
     const $ = (s, root=document) => root.querySelector(s);
-    const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
-    const toast = (msg, type='ok') => {
-      const el = $('#toast');
-      el.textContent = msg; el.classList.toggle('error', type==='error');
-      el.style.display = 'block';
-      setTimeout(()=> el.style.display='none', 3500);
+    const $$ = (s, root=document) => Array.from((root||document).querySelectorAll(s));
+    const showToast = (txt, isErr=false) => {
+      const t = $('#toast'); t.textContent = txt; t.style.display = 'block';
+      t.style.background = isErr ? 'rgba(239,68,68,.18)' : 'rgba(34,197,94,.12)';
+      setTimeout(()=> t.style.display = 'none', 3000);
     };
 
-    // ===== Navigation between views =====
-    $$('#home [data-goto]').forEach(btn=>btn.addEventListener('click', ()=>show(btn.dataset.goto)));
-    function show(id){
-      $$('section[data-view], section#python, section#html, section#home').forEach(s=>s.classList.remove('active'));
-      (id==='python'? $('#python') : id==='html' ? $('#html') : $('#home')).classList.add('active');
-      window.scrollTo({top:0, behavior:'smooth'});
-    }
-    // default view
-    $('#home').classList.add('active');
-
-    // ===== Data: Services =====
-    const PY_CATEGORIES = [
-      'Asosiy', 'AI', 'Guruh boshqaruvi', 'Avtomatlashtirish', 'E-comm/To\'lov', 'Xabar/Media', 'Monitoring', 'Integratsiya', 'Boshqa'
-    ];
-
+    // ===== Data: Python services (30+) with prices =====
+    // Price numbers are in so'm (integers). Easy: 100000-150000; Hard: 300000-400000; Special: as noted.
     const PY_SERVICES = [
-      {title:"Kanalga qo'shilish so'rovini qo'shish", price:"4 000 so'm", tags:['Asosiy','Guruh boshqaruvi'], id:'py-join-request'},
-      {title:"Kod bilan boshqariladigan media-yuboruvchi bot (kino va fayl jo'natish)", price:"40 000 so'm (server alohida)", tags:['Xabar/Media'], id:'py-media-bot'},
-      {title:"Boshqa — tuzilishga qarab narx belgilanadi", price:"So'rov bo'yicha", tags:['Boshqa'], id:'py-custom'},
-      // AI
-      {title:"Sun'iy intellekt (AI) chat bot", price:"So'rov bo'yicha", tags:['AI']},
-      {title:"Matnni ovozga/ovozni matnga (STT/TTS)", price:"So'rov bo'yicha", tags:['AI','Integratsiya']},
-      {title:"Rasmga matn (OCR) va fayldan matn ajratish", price:"So'rov bo'yicha", tags:['AI','Xabar/Media']},
-      {title:"Rasm generatsiya bot (AI art)", price:"So'rov bo'yicha", tags:['AI','Xabar/Media']},
-      // Group & moderation
-      {title:"Anti-spam va moderatsiya bot", price:"So'rov bo'yicha", tags:['Guruh boshqaruvi']},
-      {title:"Welcome / verifikatsiya bot", price:"So'rov bo'yicha", tags:['Guruh boshqaruvi']},
-      {title:"Avto-javob (keyword) bot", price:"So'rov bo'yicha", tags:['Guruh boshqaruvi']},
-      {title:"Giveaway / tanlov bot", price:"So'rov bo'yicha", tags:['Guruh boshqaruvi']},
-      // Commerce
-      {title:"Do'kon bot (to'lov integratsiyasi bilan)", price:"So'rov bo'yicha", tags:["E-comm/To'lov","Integratsiya"]},
-      {title:"Buyurtma/bronlash (queue/booking) bot", price:"So'rov bo'yicha", tags:["E-comm/To'lov"]},
-      {title:"To'lov tasdiqlovchi (billing) bot", price:"So'rov bo'yicha", tags:["E-comm/To'lov"]},
-      // Automation & parsing
-      {title:"Parser / scraper bot (kanal, sayt, API)", price:"So'rov bo'yicha", tags:['Avtomatlashtirish']},
-      {title:"Auto-forwarder / cross-posting", price:"So'rov bo'yicha", tags:['Avtomatlashtirish','Xabar/Media']},
-      {title:"Cron ishlar (kunlik xabarnoma, deadline)", price:"So'rov bo'yicha", tags:['Avtomatlashtirish','Monitoring']},
-      {title:"Kontent rejalashtirish va auto-delete", price:"So'rov bo'yicha", tags:['Avtomatlashtirish']},
-      // Info/utility
-      {title:"Kurs/ed-tech bot (darslar, testlar)", price:"So'rov bo'yicha", tags:['Xabar/Media']},
-      {title:"So'rovnoma / quiz bot", price:"So'rov bo'yicha", tags:['Xabar/Media']},
-      {title:"Yangilik agregator / RSS bot", price:"So'rov bo'yicha", tags:['Xabar/Media']},
-      {title:"Ob-havo, valyuta, kripto bildirishnomalar", price:"So'rov bo'yicha", tags:['Monitoring']},
-      {title:"GitHub release/repo kuzatuvchi", price:"So'rov bo'yicha", tags:['Monitoring','Integratsiya']},
-      {title:"Uptime monitor / status bildiruvchi", price:"So'rov bo'yicha", tags:['Monitoring']},
-      // Integrations / tools
-      {title:"CRM / Google Sheets integratsiyasi", price:"So'rov bo'yicha", tags:['Integratsiya']},
-      {title:"Veb-ilova (Telegram WebApp) bilan", price:"So'rov bo'yicha", tags:['Integratsiya']},
-      {title:"URL qisqartirish / faylni linkka", price:"So'rov bo'yicha", tags:['Xabar/Media']},
-      {title:"PDF konvertatsiya / birlashtirish", price:"So'rov bo'yicha", tags:['Xabar/Media']},
-      {title:"Audio transkriptsiya (ovoz -> matn)", price:"So'rov bo'yicha", tags:['AI','Xabar/Media']},
-      {title:"Ko'p tilli bot", price:"So'rov bo'yicha", tags:['Asosiy']},
-      {title:"Admin-panel bilan boshqaruv", price:"So'rov bo'yicha", tags:['Asosiy','Integratsiya']},
-      {title:"Member statistikasi / analitika", price:"So'rov bo'yicha", tags:['Monitoring']},
-      {title:"Postlarni rejalashtirish va raport", price:"So'rov bo'yicha", tags:['Avtomatlashtirish']}
+      {title:"Kanalga qo'shilish so'rovini qo'shish", price:100000, tags:['Asosiy','Guruh boshqaruvi']},
+      {title:"Kod bilan boshqariladigan media-yuboruvchi bot (kino/fayl)", price:150000, tags:['Xabar/Media']},
+      {title:"Sun'iy intellekt (AI) chat bot (sodda)", price:150000, tags:['AI']},
+      {title:"Sun'iy intellekt (AI) chat bot (murakkab)", price:350000, tags:['AI']},
+      {title:"Matn->ovoz / ovoz->matn (STT/TTS)", price:300000, tags:['AI','Integratsiya']},
+      {title:"Rasm generatsiya bot (AI art)", price:300000, tags:['AI','Xabar/Media']},
+      {title:"Rasmga OCR — matn ajratish", price:150000, tags:['AI','Xabar/Media']},
+      {title:"Anti-spam va moderatsiya bot", price:150000, tags:['Guruh boshqaruvi']},
+      {title:"Welcome / verifikatsiya bot", price:120000, tags:['Guruh boshqaruvi']},
+      {title:"Avto-javob (keyword) bot", price:110000, tags:['Guruh boshqaruvi']},
+      {title:"Giveaway / tanlov bot", price:130000, tags:['Guruh boshqaruvi']},
+      {title:"Do'kon bot (to'lov integratsiyasi bilan)", price:350000, tags:["E-comm/To'lov","Integratsiya"]},
+      {title:"Buyurtma/bronlash (booking) bot", price:180000, tags:["E-comm/To'lov"]},
+      {title:"To'lov tasdiqlovchi (billing) bot", price:220000, tags:["E-comm/To'lov"]},
+      {title:"Parser / scraper (kanal, sayt, API)", price:150000, tags:['Avtomatlashtirish']},
+      {title:"Auto-forwarder / cross-posting", price:130000, tags:['Avtomatlashtirish','Xabar/Media']},
+      {title:"Cron ishlar va jadvalga asoslangan xabarlar", price:120000, tags:['Avtomatlashtirish']},
+      {title:"Kontent rejalashtirish va auto-delete", price:140000, tags:['Avtomatlashtirish']},
+      {title:"Kurs/ed-tech bot (testlar, darslar)", price:200000, tags:['Xabar/Media']},
+      {title:"So'rovnoma / quiz bot", price:110000, tags:['Xabar/Media']},
+      {title:"Yangilik agregator / RSS bot", price:130000, tags:['Xabar/Media']},
+      {title:"Ob-havo/valyuta/kripto bildirishnomalar", price:120000, tags:['Monitoring']},
+      {title:"GitHub release/repo kuzatuvchi", price:120000, tags:['Monitoring','Integratsiya']},
+      {title:"Uptime monitor / status bildiruvchi", price:140000, tags:['Monitoring']},
+      {title:"CRM / Google Sheets integratsiyasi", price:180000, tags:['Integratsiya']},
+      {title:"Telegram WebApp integratsiyasi (veb interfaсe)", price:300000, tags:['Integratsiya']},
+      {title:"URL qisqartirish / faylni linkka aylantirish", price:110000, tags:['Xabar/Media']},
+      {title:"PDF konvertatsiya / birlashtirish bot", price:140000, tags:['Xabar/Media']},
+      {title:"Audio transkriptsiya (ovoz→matn)", price:300000, tags:['AI','Xabar/Media']},
+      {title:"Ko'p tilli bot (multilang)", price:160000, tags:['Asosiy']},
+      {title:"Admin-panel bilan boshqaruv", price:350000, tags:['Asosiy','Integratsiya']}
     ];
 
+    // ===== HTML/CSS types (20+) with sample prices =====
     const HTML_TYPES = [
-      'Landing sahifa', 'Portfolio', 'Blog (statik)', 'Agentlik/Studio', 'SaaS produkt', 'App promo', 'Restoran menyu', 'Tadbir/Event sahifa', 'Kompaniya korporativ', 'Qurilish kompaniyasi', 'Tibbiyot klinikasi', 'Ta\'lim (kurs/markaz)', 'Foto-galereya', 'Real estate (e\'lonlar)', 'Sayohat/Tour', 'Pricing sahifa', 'FAQ / Help center', 'Kontakt sahifa', 'Coming soon', '404 sahifa', 'Dokumentatsiya (statik)', 'Dashboard mockup (front)', 'Rezyume/CV', 'E-commerce vitrina (front)'
+      {title:'Landing sahifa (oddiy)', priceRange:'100000 - 300000'},
+      {title:'Portfolio sayt', priceRange:'100000 - 200000'},
+      {title:'Blog (statik)', priceRange:'150000 - 300000'},
+      {title:'Agentlik / Studio', priceRange:'200000 - 400000'},
+      {title:'SaaS promo', priceRange:'300000 - 500000'},
+      {title:'App promo', priceRange:'150000 - 300000'},
+      {title:'Restoran menyu', priceRange:'150000 - 300000'},
+      {title:'Tadbir / Event sahifa', priceRange:'150000 - 350000'},
+      {title:'Kompaniya korporativ', priceRange:'250000 - 450000'},
+      {title:'Qurilish / Real estate', priceRange:'250000 - 400000'},
+      {title:"Tibbiyot klinikasi", priceRange:'250000 - 400000'},
+      {title:"Ta'lim / Kurs sayt", priceRange:'200000 - 400000'},
+      {title:"Foto-galereya", priceRange:'150000 - 300000'},
+      {title:"Sayohat / Tour", priceRange:'200000 - 400000'},
+      {title:"Pricing/Features sahifa", priceRange:'120000 - 250000'},
+      {title:"FAQ / Help center", priceRange:'100000 - 200000'},
+      {title:"Kontakt sahifa + forma", priceRange:'80 000 - 200 000'},
+      {title:"Coming soon / 404", priceRange:'50 000 - 120 000'},
+      {title:"Dashboard mockup (front)", priceRange:'300000 - 500000'},
+      {title:"E-commerce vitrina (front)", priceRange:'300000 - 600000'}
     ];
 
-    // ===== Render Python services =====
-    const pyTabsEl = $('#pyTabs');
-    PY_CATEGORIES.forEach(cat=>{
-      const t = document.createElement('div'); t.className='tab'; t.textContent=cat; t.dataset.cat=cat; if(cat==='Asosiy') t.classList.add('active'); pyTabsEl.appendChild(t);
-    });
+    // ===== Render functions =====
+    const pyList = $('#pyList');
+    const htmlList = $('#htmlList');
+    const pySearch = $('#pySearch');
+    const htmlSearch = $('#htmlSearch');
+
+    function createServiceCard(service, kind='python'){
+      const el = document.createElement('div');
+      el.className = 'service';
+      const priceText = service.price ? (service.price.toLocaleString('uz-UZ') + " so'm") : (service.priceRange || 'So\'rov bo\'yicha');
+      el.innerHTML = `
+        <h4>${service.title}</h4>
+        <div style="color:var(--muted);font-size:13px;min-height:36px">${service.tags ? service.tags.join(' · ') : ''}</div>
+        <div style="display:flex;justify-content:space-between;align-items:end;margin-top:auto">
+          <div class="price">${priceText}</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" data-order-category="${kind.toUpperCase()}" data-order-item="${service.title}" data-order-price="${service.price || ''}">Tanlash</button>
+          </div>
+        </div>
+      `;
+      return el;
+    }
 
     function renderPy(list){
-      const root = $('#pyList'); root.innerHTML='';
-      list.forEach(item=>{
-        const el = document.createElement('div'); el.className='service'; el.dataset.tags = item.tags.join(',');
+      pyList.innerHTML = '';
+      list.forEach(s => pyList.appendChild(createServiceCard(s,'python')));
+    }
+
+    function renderHTML(list){
+      htmlList.innerHTML = '';
+      list.forEach(s => {
+        const el = document.createElement('div');
+        el.className = 'service';
         el.innerHTML = `
-          <h4>${item.title}</h4>
-          <div class="price">${item.price}</div>
-          <div class="cta-row" style="margin-top:auto">
-            <button class="btn" data-order-category="Python" data-order-item="${item.title}">Tanlash</button>
-            <span class="chip">${item.tags.join(' · ')}</span>
-          </div>`;
-        root.appendChild(el);
+          <h4>${s.title}</h4>
+          <div style="color:var(--muted);font-size:13px;min-height:36px">Narx: ${s.priceRange}</div>
+          <div style="display:flex;justify-content:space-between;align-items:end;margin-top:auto">
+            <div class="chip">Dizayn moslashuvchan</div>
+            <button class="btn secondary" data-order-category="HTML" data-order-item="${s.title}" data-order-price="${s.priceRange}">Tanlash</button>
+          </div>
+        `;
+        htmlList.appendChild(el);
       });
     }
+
+    // initial render
     renderPy(PY_SERVICES);
-
-    // Filter by tab/category
-    pyTabsEl.addEventListener('click', (e)=>{
-      const t = e.target.closest('.tab'); if(!t) return; $$('#pyTabs .tab').forEach(x=>x.classList.remove('active')); t.classList.add('active');
-      const cat = t.dataset.cat;
-      const filtered = cat ? PY_SERVICES.filter(s=>s.tags.includes(cat)) : PY_SERVICES;
-      renderPy(filtered);
-    });
-
-    // Search in Python
-    $('#pySearch').addEventListener('input', (e)=>{
-      const q = e.target.value.toLowerCase();
-      const tab = $('#pyTabs .tab.active')?.dataset.cat;
-      const base = tab ? PY_SERVICES.filter(s=>s.tags.includes(tab)) : PY_SERVICES;
-      const filtered = base.filter(s=> s.title.toLowerCase().includes(q));
-      renderPy(filtered);
-    });
-
-    // ===== Render HTML site types =====
-    function renderHTML(list){
-      const root = $('#htmlList'); root.innerHTML='';
-      list.forEach(name=>{
-        const el = document.createElement('div'); el.className='service';
-        el.innerHTML = `
-          <h4>${name}</h4>
-          <div class="price">Narx: funksiyaga qarab</div>
-          <div class="cta-row" style="margin-top:auto">
-            <button class="btn secondary" data-order-category="HTML" data-order-item="${name}">Tanlash</button>
-            <span class="chip">Dizayn moslashuvchan</span>
-          </div>`;
-        root.appendChild(el);
-      })
-    }
     renderHTML(HTML_TYPES);
-    $('#htmlSearch').addEventListener('input', (e)=>{
+
+    // search handlers
+    pySearch.addEventListener('input', e => {
       const q = e.target.value.toLowerCase();
-      renderHTML(HTML_TYPES.filter(n=>n.toLowerCase().includes(q)));
+      renderPy(PY_SERVICES.filter(s => s.title.toLowerCase().includes(q) || (s.tags && s.tags.join(' ').toLowerCase().includes(q))));
+    });
+    htmlSearch.addEventListener('input', e => {
+      const q = e.target.value.toLowerCase();
+      renderHTML(HTML_TYPES.filter(s => s.title.toLowerCase().includes(q)));
     });
 
-    // ===== Selection + sticky bar =====
-    let selected = null; // {cat, item}
-    document.addEventListener('click', (e)=>{
+    // Tabs navigation on top cards
+    $$('[data-goto]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.goto;
+      // scroll to section
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }));
+
+    // ===== Modal behaviour =====
+    let selected = null;
+    const orderModal = $('#orderModal');
+    const orderWhat = $('#orderWhat');
+    const orderPrice = $('#orderPrice');
+
+    // Remove sticky bar completely (if present in older code)
+    const sticky = $('#sticky'); if(sticky) sticky.remove();
+
+    // Open modal immediately when any "Tanlash" clicked
+    document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-order-item]');
-      if(btn){
-        selected = {cat: btn.dataset.orderCategory, item: btn.dataset.orderItem};
-        $('#stickyTitle').textContent = `${selected.cat}: ${selected.item}`;
-        $('#sticky').classList.add('visible');
-        $('#orderWhat').textContent = `${selected.cat} — ${selected.item}`;
+      if(!btn) return;
+      const cat = btn.dataset.orderCategory;
+      const item = btn.dataset.orderItem;
+      const price = btn.dataset.orderPrice;
+      selected = {cat, item, price};
+      orderWhat.textContent = `${cat} — ${item}`;
+      // price may be a number or a range string
+      if(price && !isNaN(parseInt(price))) {
+        orderPrice.textContent = parseInt(price).toLocaleString('uz-UZ') + " so'm";
+      } else {
+        orderPrice.textContent = price || 'So\'rov bo\'yicha';
+      }
+      // show modal
+      orderModal.style.display = 'flex';
+      // focus phone input by default
+      $('#phoneInput').focus();
+    });
+
+    // Close modal
+    $('#closeOrder').addEventListener('click', () => orderModal.style.display = 'none');
+
+    // contact tab switch
+    $('#contactTabs').addEventListener('click', (e) => {
+      const t = e.target.closest('.tab'); if(!t) return;
+      $$('#contactTabs .tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      if(t.dataset.contact === 'phone') {
+        $('#contactPhone').style.display = 'block';
+        $('#contactTG').style.display = 'none';
+      } else {
+        $('#contactPhone').style.display = 'none';
+        $('#contactTG').style.display = 'block';
       }
     });
 
-    $('#clearSel').addEventListener('click', ()=>{
-      selected = null; $('#sticky').classList.remove('visible');
-    });
-    $('#openOrder').addEventListener('click', ()=>{
-      if(!selected) return toast('Avval xizmatni tanlang', 'error');
-      $('#orderModal').style.display='flex';
-    });
-    $('#closeOrder').addEventListener('click', ()=> $('#orderModal').style.display='none');
-
-    // ===== Contact tabs =====
-    $('#contactTabs').addEventListener('click', (e)=>{
-      const t = e.target.closest('.tab'); if(!t) return;
-      $$('#contactTabs .tab').forEach(x=>x.classList.remove('active')); t.classList.add('active');
-      const mode = t.dataset.contact;
-      if(mode==='phone'){ $('#contactPhone').style.display='block'; $('#contactTG').style.display='none'; }
-      else { $('#contactPhone').style.display='none'; $('#contactTG').style.display='block'; }
-    });
-
-    // ===== Phone input: allow digits only, 9 chars =====
+    // input digit-only helpers
     function onlyDigits(el){
+      if(!el) return;
       el.addEventListener('input', ()=>{ el.value = el.value.replace(/\D+/g,'').slice(0,9); });
     }
     onlyDigits($('#phoneInput')); onlyDigits($('#tgPhone'));
 
     // ===== Send to Telegram via creds.txt =====
     async function loadCreds(){
-      try{
+      try {
         const res = await fetch('creds.txt', {cache:'no-store'});
         if(!res.ok) throw new Error('creds.txt topilmadi');
         const text = await res.text();
+        // support lines like TOKEN=xxx and CHAT_ID=yyy
         const token = (text.match(/TOKEN\s*=\s*(.+)/)||[])[1]?.trim();
         const chat = (text.match(/CHAT_ID\s*=\s*(.+)/)||[])[1]?.trim();
-        if(!token || !chat) throw new Error('creds.txt noto\'g\'ri format');
+        if(!token || !chat) throw new Error('creds.txt noto\'g\'ri format (TOKEN va CHAT_ID kerak)');
         return {token, chat};
-      }catch(e){
-        throw e;
+      } catch(err) {
+        throw err;
       }
     }
 
@@ -467,55 +419,66 @@
       const {token, chat} = await loadCreds();
       const url = `https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`;
       const payload = { chat_id: chat, text: message, parse_mode: 'HTML' };
-      const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
-      if(!res.ok){
+      const res = await fetch(url, { method:'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+      if(!res.ok) {
         const t = await res.text();
-        throw new Error('Telegram xatosi: '+t);
+        throw new Error('Telegram xatosi: ' + t);
       }
     }
 
-    // ===== Submit order =====
-    $('#sendOrder').addEventListener('click', async ()=>{
-      if(!selected) return toast('Avval xizmatni tanlang', 'error');
-      const active = $('#contactTabs .tab.active')?.dataset.contact;
+    // Submit order
+    $('#sendOrder').addEventListener('click', async () => {
+      if(!selected) { showToast("Avval xizmatni tanlang", true); return; }
 
+      const active = $('#contactTabs .tab.active')?.dataset.contact;
       let contactStr = '';
-      if(active==='phone'){
+      if(active === 'phone') {
         const pn = $('#phoneInput').value.trim();
-        if(pn.length!==9) return toast("Raqamni to'liq kiriting (9 xonali)", 'error');
-        contactStr = `Telefon: +998${pn}`;
+        if(pn.length !== 9) { showToast("Raqamni to'liq kiriting (9 xonali)", true); return; }
+        contactStr = `+998${pn}`;
       } else {
         const un = $('#tgUsername').value.trim();
         const pn = $('#tgPhone').value.trim();
-        if(!un && !pn) return toast("Username yoki telefon kiriting", 'error');
-        const parts = [];
-        if(un) parts.push(`Telegram: ${un}`);
-        if(pn) parts.push(`Telegram tel: +998${pn}`);
-        contactStr = parts.join(' | ');
+        if(!un && pn.length !== 9) { showToast("Username yoki telefon kiriting", true); return; }
+        contactStr = un ? `${un}` : `+998${pn}`;
       }
 
       const note = $('#orderNote').value.trim();
-      const msg = [
+      // build message
+      const txt = [
         '🧾 <b>Yangi buyurtma</b>',
         `Yo'nalish: <b>${selected.cat}</b>`,
         `Xizmat: <b>${selected.item}</b>`,
-        contactStr ? `Aloqa: <b>${contactStr}</b>` : '',
+        `Narx: <b>${orderPrice.textContent}</b>`,
+        `Aloqa: <b>${contactStr}</b>`,
         note ? `Izoh: ${note}` : '',
         '',
         '⏱ 2 soat ichida bog\'lanamiz.'
       ].filter(Boolean).join('\n');
 
-      try{
-        await sendTelegramMessage(msg);
-        toast('Yuborildi! 2 soat ichida bog\'lanamiz.');
-        $('#orderModal').style.display='none';
-        $('#orderNote').value=''; $('#tgUsername').value=''; $('#tgPhone').value=''; $('#phoneInput').value='';
-      }catch(e){
-        console.error(e);
-        toast('Yuborishda xatolik: '+ e.message, 'error');
+      try {
+        await sendTelegramMessage(txt);
+        showToast('Buyurtma yuborildi! 2 soat ichida bog\'lanamiz.');
+        orderModal.style.display = 'none';
+        // clear inputs
+        $('#phoneInput').value = '';
+        $('#tgUsername').value = ''; $('#tgPhone').value = ''; $('#orderNote').value = '';
+      } catch(err) {
+        console.error(err);
+        showToast('Yuborishda xatolik: ' + (err.message || err), true);
       }
     });
 
+    // Accessibility: close modal on backdrop click or Esc
+    $('#orderModal').addEventListener('click', (e) => {
+      if(e.target === $('#orderModal')) orderModal.style.display = 'none';
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') orderModal.style.display = 'none';
+    });
+
+    // Small UX: show tooltips for price mapping (not required)
+    // Done. End of script.
   </script>
 </body>
 </html>
