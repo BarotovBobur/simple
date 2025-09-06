@@ -56,16 +56,64 @@
     .price{font-weight:800;color:#dbeafe}
     .chip{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.06);color:var(--muted);width:max-content}
 
-    /* Modal */
-    .modal-backdrop{position:fixed;inset:0;background:rgba(3,6,12,.6);display:none;align-items:center;justify-content:center;z-index:999}
-    .modal{width:min(760px,94%);max-width:760px;background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));border-radius:14px;padding:20px;border:1px solid rgba(255,255,255,.06);box-shadow:0 20px 60px rgba(0,0,0,.6)}
-    .modal h3{margin:0 0 6px}
-    .modal .muted{color:var(--muted);margin-bottom:12px}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .phone{display:flex;align-items:center;border-radius:10px;padding:8px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
-    .prefix{padding:6px 10px;border-right:1px dashed rgba(255,255,255,.08);color:var(--muted)}
-    .phone input{background:transparent;border:0;color:var(--text);padding:8px;outline:none;width:100%}
+  /* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3,6,12,.6); /* qora fon, shaffof orqa */
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
 
+.modal {
+  width: min(760px, 94%);
+  max-width: 760px;
+  background: #101522; /* Qoramtir qattiq fon */
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.06);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+
+.modal h3 {
+  margin: 0 0 6px;
+}
+.modal .muted {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,.06);
+  background: rgba(255,255,255,.04);
+}
+
+.prefix {
+  padding: 6px 10px;
+  border-right: 1px dashed rgba(255,255,255,.08);
+  color: var(--muted);
+}
+
+.phone input {
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  padding: 8px;
+  outline: none;
+  width: 100%;
+}
     .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);margin:12px 0}
     .notice{color:var(--muted);font-size:13px}
 
